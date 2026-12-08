@@ -2,6 +2,8 @@
 (()=>{
  const isHome=!!window.STUD_DATA;
  const placeholder='/assets/templates/photo-unavailable-16x9-web.webp';
+ const whatsappNumber='5585999253362';
+ const whatsappUrl=message=>`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
  const photoSelector='.library-photo>img,.parent-photo>img,.mare-main-photo>img,.foal-photo,.mare-photo';
  function missingPhoto(image){
   if(!image.matches(photoSelector)||image.getAttribute('src')===placeholder)return;
@@ -20,7 +22,7 @@
  function filter(){let n=0;document.querySelectorAll('.library-card').forEach(card=>{const matches=normalize(card.dataset.search).includes(normalize(search?.value||''))&&(!year?.value||card.dataset.year===year.value);card.hidden=!matches;if(matches)n++});const status=document.querySelector('#library-count');if(status)status.textContent=n+' opções';const empty=document.querySelector('#library-empty');if(empty)empty.hidden=n!==0}
  search?.addEventListener('input',filter);year?.addEventListener('change',filter);document.querySelector('#reset-library')?.addEventListener('click',()=>{search.value='';if(year)year.value='';filter();search.focus()});
  const tree=document.querySelector('#pedigree-data');if(tree&&window.StudPedigree){const data=JSON.parse(tree.textContent);document.querySelector('#animal-pedigree').innerHTML=window.StudPedigree.markup(data.record,{order:data.order})}
- const form=document.querySelector('#public-inquiry');if(form)form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]');button.disabled=true;status.textContent='Enviando sua consulta…';const data=Object.fromEntries(new FormData(form));data.consent=form.elements.consent.checked;try{const r=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error);form.reset();status.textContent=j.message}catch(err){status.textContent=err.message||'Não foi possível enviar. Use o e-mail do Stud PB.'}finally{button.disabled=false}});
+ const form=document.querySelector('#public-inquiry');if(form)form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]');button.disabled=true;status.textContent='Abrindo o WhatsApp…';const data=Object.fromEntries(new FormData(form));data.consent=form.elements.consent.checked;const message=`Olá, equipe Stud PB!\n\nNome: ${data.name||'Não informado'}\nE-mail: ${data.email||'Não informado'}\nTelefone/WhatsApp: ${data.phone||'Não informado'}\nInteresse: ${data.interest||'Não informado'}\n\nMensagem:\n${data.message||''}`;window.open(whatsappUrl(message),'_blank','noopener,noreferrer');try{await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});form.reset();status.textContent='WhatsApp aberto com todos os dados da consulta.'}catch{status.textContent='WhatsApp aberto. Se necessário, envie novamente pelo formulário.'}finally{button.disabled=false}});
  const mediaElement=document.querySelector('#profile-media-data');
  const media=mediaElement?JSON.parse(mediaElement.textContent):{photos:[],videos:[]};
  let photoIndex=0,videoIndex=0;
