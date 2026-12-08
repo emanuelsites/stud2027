@@ -100,3 +100,6 @@
  .hero .eyebrow,.hero-link{color:var(--brown)}
  .hero-description{color:var(--ink);margin-top:20px}
 }
+
+/* Galerias longas: a faixa de miniaturas rola na horizontal sem alargar a coluna do perfil */
+.gallery-thumbnails--many{contain:inline-size}

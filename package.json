@@ -8,9 +8,11 @@
   },
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
+    "prebuild": "node scripts/sync-content.mjs",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
+    "content:sync": "node --env-file-if-exists=.env.local scripts/sync-content.mjs",
     "db:import": "node --env-file-if-exists=.env.local scripts/import-database.mjs",
     "admin:password": "node --env-file-if-exists=.env.local scripts/admin-password.mjs"
   },
