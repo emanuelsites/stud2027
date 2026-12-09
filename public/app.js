@@ -1,6 +1,6 @@
 'use strict';
 const A='';
-const localizedPath=path=>window.STUD_LOCALE&&window.STUD_LOCALE!=='pt'?`/${window.STUD_LOCALE}${path==='/'?'/':path}`:path;
+const localizedPath=path=>window.STUD_LOCALE&&window.STUD_LOCALE!=='pt'&&!/^\/(?:en|es|fr)(?:\/|$)/.test(path)?`/${window.STUD_LOCALE}${path==='/'?'/':path}`:path;
 const PHOTO_PLACEHOLDER='/assets/templates/photo-unavailable-16x9-web.webp';
 const categories={embriao:'Embrião congelado',gestacao:'Gestação',potro:'Potro'};
 const products=window.STUD_DATA.products;

@@ -37,7 +37,7 @@ function localizedHref(value: string, locale: Exclude<Locale, 'pt'>) {
   if (!value.startsWith('/') || value.startsWith('//')) return value;
   const match = /^([^?#]*)([?#][\s\S]*)?$/.exec(value)!;
   const path = match[1];
-  if (path === `/${locale}` || path.startsWith(`/${locale}/`)) return value;
+  if (/^\/(?:en|es|fr)(?:\/|$)/i.test(path)) return value;
   if (/^\/(?:assets|media|api|admin|_next|favicon|i18n)(?:\/|$)/i.test(path) || /\.[a-z\d]{1,8}$/i.test(path)) return value;
   return `/${locale}${path === '/' ? '/' : path}${match[2] || ''}`;
 }
@@ -53,7 +53,7 @@ function translateTag(tag: string, dictionary: Record<string, string>, locale: E
   return tag.replace(/\b(aria-label|aria-description|title|placeholder|alt|content|href)=(['"])([\s\S]*?)\2/gi, (whole, attr: string, quote: string, raw: string) => {
     const decoded = decodeEntities(raw);
     let value = decoded;
-    if (attr.toLowerCase() === 'href') value = languageAnchor?.[2] === 'pt-BR' ? decoded : localizedHref(decoded, locale);
+    if (attr.toLowerCase() === 'href') value = languageAnchor ? decoded : localizedHref(decoded, locale);
     else value = dictionariesByLocale[locale][decoded.replace(/\s+/g, ' ').trim()] ?? decoded;
     return `${attr}=${quote}${escapeAttribute(value)}${quote}`;
   });
