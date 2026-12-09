@@ -2,7 +2,7 @@
   const dialog = document.getElementById('embryo-promo-dialog');
   if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
 
-  const shownKey = 'studpb-embryo-promo-seen';
+  const shownKey = 'studpb-foals-promo-seen-v1';
   try {
     if (window.localStorage.getItem(shownKey)) return;
   } catch {
