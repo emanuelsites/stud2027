@@ -120,6 +120,7 @@ try {
           args: [setting.key, setting.value],
         });
       }
+      statements.push({sql: 'INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', args: ['instagram', 'https://www.instagram.com/stud_pb/']});
       statements.push({sql: 'INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)', args: [marker, '1']});
       await client.batch(statements, 'write');
       console.log(`[content-sync] Conteúdo ${version} aplicado: ${updated} fichas atualizadas, ${removed} removidas.`);

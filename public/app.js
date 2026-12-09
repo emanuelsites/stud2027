@@ -1,5 +1,6 @@
 'use strict';
 const A='';
+const localizedPath=path=>window.STUD_LOCALE&&window.STUD_LOCALE!=='pt'?`/${window.STUD_LOCALE}${path==='/'?'/':path}`:path;
 const PHOTO_PLACEHOLDER='/assets/templates/photo-unavailable-16x9-web.webp';
 const categories={embriao:'Embrião congelado',gestacao:'Gestação',potro:'Potro'};
 const products=window.STUD_DATA.products;
@@ -30,7 +31,7 @@ function renderCatalog(){
  const all=filteredProducts();const limited=state.category==='all'&&!state.query&&!state.mother&&!state.expanded;
  const order=['embriao','gestacao','potro'];
  const labels={embriao:'Embriões congelados',gestacao:'Gestações futuras',potro:'Potros'};
- const links={embriao:'/embrioes/congelados/',gestacao:'/gestacoes/',potro:'/potros/'};
+ const links={embriao:localizedPath('/embrioes/congelados/'),gestacao:localizedPath('/gestacoes/'),potro:localizedPath('/potros/')};
  const grouped=state.category==='all';
  let count=0;
  const grid=document.querySelector('#catalog-grid');
@@ -56,7 +57,7 @@ const detail=document.querySelector('#detail-dialog');
 const contact=document.querySelector('#contact-dialog');
 function openDetail(id){
  const p=products.find(x=>x.id===id);if(!p)return;
- document.querySelector('#detail-body').innerHTML=`<div class="detail-content">${photo(p)}<p class="eyebrow">${categories[p.type]}</p><h2 id="detail-title">${nameMarkup(p)}</h2><dl class="details-table"><div><dt>Pai ♂</dt><dd>${esc(p.father)}</dd></div><div><dt>Mãe ♀</dt><dd>${p.mother==='Balance Z'?'<a class="text-link" href="/animais/balance-z/">Balance Z ↗</a>':esc(p.mother)}</dd></div>${p.year&&p.type!=='embriao'?`<div><dt>${p.type==='gestacao'?'Previsão de nascimento':'Nascimento'}</dt><dd>${esc(p.year)}</dd></div>`:''}${p.genetics?`<div><dt>Genética</dt><dd>${esc(p.genetics)}</dd></div>`:''}${p.status?`<div><dt>Disponibilidade</dt><dd>${esc(p.status)}</dd></div>`:''}${p.line?`<div><dt>Origem materna</dt><dd>${esc(p.line.replace('Linha materna: ',''))}</dd></div>`:''}</dl><div class="detail-actions"><button class="button" data-inquire="${p.id}">${p.availability==='sold'?'Consultar outras opções':'Consultar '+(p.type==='embriao'?'este embrião':p.type==='gestacao'?'esta gestação':'este potro')} <span aria-hidden="true">↗</span></button><button class="text-link" data-mother="${esc(p.mother)}">Explorar esta linhagem <span aria-hidden="true">→</span></button></div><p class="availability">Consulte a equipe sobre disponibilidade, condições e ${p.type==='gestacao'?'situação atual da gestação':'informações atualizadas'}.</p></div>`;
+ document.querySelector('#detail-body').innerHTML=`<div class="detail-content">${photo(p)}<p class="eyebrow">${categories[p.type]}</p><h2 id="detail-title">${nameMarkup(p)}</h2><dl class="details-table"><div><dt>Pai ♂</dt><dd>${esc(p.father)}</dd></div><div><dt>Mãe ♀</dt><dd>${p.mother==='Balance Z'?'<a class="text-link" href="${localizedPath('/animais/balance-z/')}">Balance Z ↗</a>':esc(p.mother)}</dd></div>${p.year&&p.type!=='embriao'?`<div><dt>${p.type==='gestacao'?'Previsão de nascimento':'Nascimento'}</dt><dd>${esc(p.year)}</dd></div>`:''}${p.genetics?`<div><dt>Genética</dt><dd>${esc(p.genetics)}</dd></div>`:''}${p.status?`<div><dt>Disponibilidade</dt><dd>${esc(p.status)}</dd></div>`:''}${p.line?`<div><dt>Origem materna</dt><dd>${esc(p.line.replace('Linha materna: ',''))}</dd></div>`:''}</dl><div class="detail-actions"><button class="button" data-inquire="${p.id}">${p.availability==='sold'?'Consultar outras opções':'Consultar '+(p.type==='embriao'?'este embrião':p.type==='gestacao'?'esta gestação':'este potro')} <span aria-hidden="true">↗</span></button><button class="text-link" data-mother="${esc(p.mother)}">Explorar esta linhagem <span aria-hidden="true">→</span></button></div><p class="availability">Consulte a equipe sobre disponibilidade, condições e ${p.type==='gestacao'?'situação atual da gestação':'informações atualizadas'}.</p></div>`;
  document.querySelector('#detail-body').insertAdjacentHTML('beforeend',`<a class="text-link full-record" href="${esc(p.url)}">Abrir ficha completa →</a>`);
  detail.showModal();
 }

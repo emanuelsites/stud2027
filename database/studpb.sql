@@ -524,7 +524,7 @@ INSERT INTO "settings" VALUES('initialized_mother_images_20261101_v1','1');
 INSERT INTO "settings" VALUES('initialized_paternal_convention_v1','1');
 INSERT INTO "settings" VALUES('initialized_placeholder_16x9_20261101_v1','1');
 INSERT INTO "settings" VALUES('initialized_v1','1');
-INSERT INTO "settings" VALUES('instagram','https://www.instagram.com/haraspb/');
+INSERT INTO "settings" VALUES('instagram','https://www.instagram.com/stud_pb/');
 INSERT INTO "settings" VALUES('pedigree_order','paternal-first');
 INSERT INTO "settings" VALUES('sequence_congelados','7');
 INSERT INTO "settings" VALUES('sequence_gestacoes','36');

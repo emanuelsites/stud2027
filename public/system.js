@@ -61,3 +61,51 @@
  });
  document.addEventListener('keydown',e=>{if(!lightbox?.open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();lightboxPhoto(lightboxIndex+(e.key==='ArrowRight'?1:-1))}});
 })();
+
+;(()=>{
+ const locale=window.STUD_LOCALE||document.body?.dataset.siteLocale;
+ if(!['en','es','fr'].includes(locale))return;
+ fetch('/i18n/'+locale+'.json').then(r=>{if(!r.ok)throw Error('Local dictionary unavailable');return r.json()}).then(dictionary=>{
+  const keys=Object.keys(dictionary).filter(k=>k.length>=4&&/[A-Za-zÀ-ÿ]/.test(k)).sort((a,b)=>b.length-a.length);
+  const done=new WeakSet();
+  const attrs=['aria-label','aria-description','title','placeholder','alt'];
+  const replace=(value)=>{
+   if(Object.hasOwn(dictionary,value))return dictionary[value];
+   let result=value;
+   for(const key of keys){
+    if(!result.includes(key))continue;
+    const translation=dictionary[key];
+    if(translation!==undefined&&translation!==key)result=result.split(key).join(translation);
+   }
+   return result;
+  };
+  const translateText=(node)=>{
+   if(done.has(node))return;
+   const value=node.data,translated=replace(value.trim());
+   if(translated!==value.trim()){
+    const leading=/^\s*/.exec(value)?.[0]||'',trailing=/\s*$/.exec(value)?.[0]||'';
+    done.add(node);node.data=leading+translated+trailing;
+   }
+  };
+  const translateElement=(root)=>{
+   if(root.nodeType===Node.TEXT_NODE){translateText(root);return;}
+   if(!(root instanceof Element))return;
+   const elements=[root,...root.querySelectorAll('*')];
+   for(const element of elements){
+    if(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA'].includes(element.tagName))continue;
+    for(const attr of attrs){const value=element.getAttribute(attr);if(value){const translated=replace(value);if(translated!==value)element.setAttribute(attr,translated);}}
+   }
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement?.closest('script,style,noscript,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+   while(walker.nextNode())translateText(walker.currentNode);
+  };
+  ['#catalog-grid','#mare-grid','#detail-body','#animal-pedigree','#inquiry-form','#public-inquiry'].forEach(selector=>{const element=document.querySelector(selector);if(element)translateElement(element);});
+  const observer=new MutationObserver(records=>{
+   for(const record of records){
+    if(record.type==='characterData')translateText(record.target);
+    if(record.type==='childList')record.addedNodes.forEach(translateElement);
+    if(record.type==='attributes'&&record.target instanceof Element){const attr=record.attributeName;if(attrs.includes(attr)){const value=record.target.getAttribute(attr);if(value){const translated=replace(value);if(translated!==value)record.target.setAttribute(attr,translated);}}}
+   }
+  });
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+ }).catch(()=>{});
+})();
